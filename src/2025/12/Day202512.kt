@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test
+
 private fun solve(input: String): Int {
     val inputGroups = input.split("\n\n")
 
@@ -25,7 +27,10 @@ private fun solve(input: String): Int {
         .countTrue()
 }
 
-fun main() {
-    val task = AdventPuzzle("2025", "12")
-    answer(value = solve(task.input), toEqual = 587)
+class Day202512 {
+    @Test
+    fun test() {
+        val task = AdventPuzzle("2025", "12")
+        answer(value = solve(task.input), toEqual = 587)
+    }
 }

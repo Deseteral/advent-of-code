@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test
+
 private fun solve(input: String, isValidId: (Long) -> Boolean): Long {
     var total: Long = 0
 
@@ -35,9 +37,12 @@ private fun part2(input: String): Long {
     return solve(input, isValidId)
 }
 
-fun main() {
-    AdventPuzzle("2025", "02").forTestType { input, isTestRun ->
-        answer(value = part1(input), toEqual = if (isTestRun) 1227775554 else 53420042388)
-        answer(value = part2(input), toEqual = if (isTestRun) 4174379265 else 69553832684)
+class Day202502 {
+    @Test
+    fun test() {
+        AdventPuzzle("2025", "02").forTestType { input, isTestRun ->
+            answer(value = part1(input), toEqual = if (isTestRun) 1227775554 else 53420042388)
+            answer(value = part2(input), toEqual = if (isTestRun) 4174379265 else 69553832684)
+        }
     }
 }

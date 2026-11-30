@@ -1,5 +1,6 @@
 import AdventPuzzle.Part.*
 import com.github.michaelbull.itertools.pairCombinations
+import org.junit.jupiter.api.Test
 
 private fun solve(input: String, part: AdventPuzzle.Part, isTestRun: Boolean): Long {
     val boxes = input.lines().map { Vec3i.fromCommaSeparatedText(it) }
@@ -41,9 +42,12 @@ private fun solve(input: String, part: AdventPuzzle.Part, isTestRun: Boolean): L
 private fun part1(input: String, isTestRun: Boolean): Long = solve(input, PART_1, isTestRun)
 private fun part2(input: String, isTestRun: Boolean): Long = solve(input, PART_2, isTestRun)
 
-fun main() {
-    AdventPuzzle("2025", "08").forTestType { input, isTestRun ->
-        answer(value = part1(input, isTestRun), toEqual = if (isTestRun) 40 else 181584)
-        answer(value = part2(input, isTestRun), toEqual = if (isTestRun) 25272 else 8465902405)
+class Day202508 {
+    @Test
+    fun test() {
+        AdventPuzzle("2025", "08").forTestType { input, isTestRun ->
+            answer(value = part1(input, isTestRun), toEqual = if (isTestRun) 40 else 181584)
+            answer(value = part2(input, isTestRun), toEqual = if (isTestRun) 25272 else 8465902405)
+        }
     }
 }

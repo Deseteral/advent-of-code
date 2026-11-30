@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test
+
 private fun part1(input: String): Int {
     val tiles = Grid.fromMultilineString(input)
     val startPosition = getStartingPosition(input)
@@ -71,10 +73,13 @@ private fun Grid<Char>.markAsBeam(position: Vec2i) {
     this[position] = '|'
 }
 
-fun main() {
-    Vec2i.yAxis = Vec2i.YAxisInversion.INVERTED
-    AdventPuzzle("2025", "07").forTestType { input, isTestRun ->
-        answer(value = part1(input), toEqual = if (isTestRun) 21 else 1626)
-        answer(value = part2(input), toEqual = if (isTestRun) 40 else 48989920237096)
+class Day202507 {
+    @Test
+    fun test() {
+        Vec2i.yAxis = Vec2i.YAxisInversion.INVERTED
+        AdventPuzzle("2025", "07").forTestType { input, isTestRun ->
+            answer(value = part1(input), toEqual = if (isTestRun) 21 else 1626)
+            answer(value = part2(input), toEqual = if (isTestRun) 40 else 48989920237096)
+        }
     }
 }

@@ -1,4 +1,5 @@
 import AdventPuzzle.Part.*
+import org.junit.jupiter.api.Test
 
 private fun solve(input: String, part: AdventPuzzle.Part): Int {
     return when (part) {
@@ -10,12 +11,15 @@ private fun solve(input: String, part: AdventPuzzle.Part): Int {
 private fun part1(input: String): Int = solve(input, PART_1)
 private fun part2(input: String): Int = solve(input, PART_2)
 
-fun main() {
-    val task = AdventPuzzle("2025", "01")
+class Day20yydd {
+    @Test
+    fun test() {
+        val task = AdventPuzzle("2026", "01")
 
-    answer(value = part1(task.testInput), toEqual = 1)
-//    answer(value = part2(task.testInput), toEqual = 2)
+        answer(value = part1(task.testInput), toEqual = 1)
+//        answer(value = part2(task.testInput), toEqual = 2)
 
-    part1(task.input).println()
-//    part2(task.input).println()
+        answer(value = part1(task.input), toEqual = 1)
+//        answer(value = part2(task.input), toEqual = 2)
+    }
 }

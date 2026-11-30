@@ -1,4 +1,5 @@
 import com.github.michaelbull.itertools.pairCombinations
+import org.junit.jupiter.api.Test
 
 private fun part1(input: String): Long {
     return input.lines()
@@ -80,9 +81,12 @@ private fun Grid<Char>.markAsOutsideTile(v: Vec2i) {
     this[v] = 'f'
 }
 
-fun main() {
-    AdventPuzzle("2025", "09").forTestType { input, isTestRun ->
-        answer(value = part1(input), toEqual = if (isTestRun) 50 else 4777824480)
-        answer(value = part2(input), toEqual = if (isTestRun) 24 else 1542119040)
+class Day202509 {
+    @Test
+    fun test() {
+        AdventPuzzle("2025", "09").forTestType { input, isTestRun ->
+            answer(value = part1(input), toEqual = if (isTestRun) 50 else 4777824480)
+            answer(value = part2(input), toEqual = if (isTestRun) 24 else 1542119040)
+        }
     }
 }

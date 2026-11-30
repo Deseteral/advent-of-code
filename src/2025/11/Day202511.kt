@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test
+
 private fun part1(input: String): Int {
     val graph = makeGraph(input)
 
@@ -51,11 +53,14 @@ private fun makeGraph(input: String): Map<String, Set<String>> {
         }
 }
 
-fun main() {
-    val task = AdventPuzzle("2025", "11")
+class Day202511 {
+    @Test
+    fun test() {
+        val task = AdventPuzzle("2025", "11")
 
-    answer(value = part1(task.input), toEqual = 796)
+        answer(value = part1(task.input), toEqual = 796)
 
-    answer(value = part2(task.testInput), toEqual = 2)
-    answer(value = part2(task.input), toEqual = 294053029111296)
+        answer(value = part2(task.testInput), toEqual = 2)
+        answer(value = part2(task.input), toEqual = 294053029111296)
+    }
 }

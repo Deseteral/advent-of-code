@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test
+
 private fun part1(input: String): Long {
     val cleanedInput = input.lines()
         .map { line ->
@@ -59,7 +61,12 @@ private data class MathProblem(val numbers: List<Long>, val operation: MathOpera
         }
 }
 
-fun main() = AdventPuzzle("2025", "06").forTestType { input, isTestRun ->
-    answer(value = part1(input), toEqual = if (isTestRun) 4277556 else 6757749566978)
-    answer(value = part2(input), toEqual = if (isTestRun) 3263827 else 10603075273949)
+class Day202506 {
+    @Test
+    fun test() {
+        AdventPuzzle("2025", "06").forTestType { input, isTestRun ->
+            answer(value = part1(input), toEqual = if (isTestRun) 4277556 else 6757749566978)
+            answer(value = part2(input), toEqual = if (isTestRun) 3263827 else 10603075273949)
+        }
+    }
 }

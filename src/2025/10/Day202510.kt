@@ -1,4 +1,5 @@
 import AdventPuzzle.Part.*
+import org.junit.jupiter.api.Test
 
 data class Machine(
     val lights: Set<Int>,
@@ -51,9 +52,12 @@ private fun part1(input: String): Int {
     return presses.sum()
 }
 
-fun main() {
-    val task = AdventPuzzle("2025", "10")
+class Day202510 {
+    @Test
+    fun test() {
+        val task = AdventPuzzle("2025", "10")
 
-    answer(value = part1(task.testInput), toEqual = 7)
-    answer(value = part1(task.input), toEqual = 505)
+        answer(value = part1(task.testInput), toEqual = 7)
+        answer(value = part1(task.input), toEqual = 505)
+    }
 }

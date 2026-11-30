@@ -7,12 +7,16 @@ repositories {
 }
 
 dependencies {
-    implementation("dev.romainguy:kotlin-math:1.8.0")
-    implementation("com.michael-bull.kotlin-itertools:kotlin-itertools:1.1.0")
+    testImplementation("dev.romainguy:kotlin-math:1.8.0")
+    testImplementation("com.michael-bull.kotlin-itertools:kotlin-itertools:1.1.0")
+
+    testImplementation(platform("org.junit:junit-bom:5.14.5"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 sourceSets {
-    main {
+    test {
         kotlin.srcDir("src")
     }
 }
@@ -20,5 +24,9 @@ sourceSets {
 tasks {
     wrapper {
         gradleVersion = "9.9.2"
+    }
+
+    test {
+        useJUnitPlatform()
     }
 }

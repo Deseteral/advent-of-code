@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test
+
 private fun part1(input: String): Long {
     val (rangesInput, ingredientsInput) = input.split("\n\n")
     val ranges = parseRangesInput(rangesInput)
@@ -22,9 +24,12 @@ private fun parseRangesInput(rangesInput: String) = rangesInput.lines().map { li
     a..b
 }
 
-fun main() {
-    AdventPuzzle("2025", "05").forTestType { input, isTestRun ->
-        answer(value = part1(input), toEqual = if (isTestRun) 3 else 733)
-        answer(value = part2(input), toEqual = if (isTestRun) 14 else 345821388687084)
+class Day202505 {
+    @Test
+    fun test() {
+        AdventPuzzle("2025", "05").forTestType { input, isTestRun ->
+            answer(value = part1(input), toEqual = if (isTestRun) 3 else 733)
+            answer(value = part2(input), toEqual = if (isTestRun) 14 else 345821388687084)
+        }
     }
 }

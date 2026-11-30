@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test
+
 fun canTileBeMoved(position: Vec2i, level: Grid<Char>): Boolean {
     return level.getNeighboursOfTile(position, withDiagonals = true)
         .filter { it.isPaper }
@@ -34,9 +36,12 @@ private fun part2(input: String): Int {
 
 private val Grid.Entry<Char>.isPaper get() = this.tile == '@'
 
-fun main() {
-    AdventPuzzle("2025", "04").forTestType { input, isTestRun ->
-        answer(value = part1(input), toEqual = if (isTestRun) 13 else 1428)
-        answer(value = part2(input), toEqual = if (isTestRun) 43 else 8936)
+class Day202504 {
+    @Test
+    fun test() {
+        AdventPuzzle("2025", "04").forTestType { input, isTestRun ->
+            answer(value = part1(input), toEqual = if (isTestRun) 13 else 1428)
+            answer(value = part2(input), toEqual = if (isTestRun) 43 else 8936)
+        }
     }
 }

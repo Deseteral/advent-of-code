@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test
+
 private fun solve(input: String): Pair<Int, Int> {
     var state = 50
     var hit1 = 0
@@ -23,8 +25,11 @@ private fun solve(input: String): Pair<Int, Int> {
     return Pair(hit1, hit2)
 }
 
-fun main() {
-    val task = AdventPuzzle("2025", "01")
-    answer(value = solve(task.testInput), toEqual = Pair(3, 6))
-    answer(value = solve(task.input), toEqual = Pair(1105, 6599))
+class Day202501 {
+    @Test
+    fun test() {
+        val task = AdventPuzzle("2025", "01")
+        answer(value = solve(task.testInput), toEqual = Pair(3, 6))
+        answer(value = solve(task.input), toEqual = Pair(1105, 6599))
+    }
 }
