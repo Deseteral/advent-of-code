@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.2.21"
+    kotlin("jvm") version "2.4.21"
 }
 
 repositories {
@@ -7,8 +7,8 @@ repositories {
 }
 
 dependencies {
-    implementation("dev.romainguy:kotlin-math:1.6.0")
-    implementation("com.michael-bull.kotlin-itertools:kotlin-itertools:1.0.2")
+    implementation("dev.romainguy:kotlin-math:1.8.0")
+    implementation("com.michael-bull.kotlin-itertools:kotlin-itertools:1.1.0")
 }
 
 sourceSets {
@@ -19,6 +19,6 @@ sourceSets {
 
 tasks {
     wrapper {
-        gradleVersion = "9.2.1"
+        gradleVersion = "9.9.2"
     }
 }
