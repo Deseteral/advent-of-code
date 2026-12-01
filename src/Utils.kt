@@ -485,3 +485,18 @@ data class Rectangle(val position: Vec2i, val width: Int, val height: Int) {
         }
     }
 }
+
+class FrequencyMap<T>(list: List<T>) {
+    private val valueToCountMap: Map<T, Long> = list.groupingBy { it }.eachCount().mapValues { it.value.toLong() }
+    private val allEntriesByMostFrequent: List<FrequencyMapEntry<T>> = valueToCountMap.entries
+        .map { FrequencyMapEntry(it.key, it.value) }
+        .sortedBy { -it.count }
+
+    val mostFrequent: List<FrequencyMapEntry<T>>
+        get() = allEntriesByMostFrequent
+
+    val leastFrequent: List<FrequencyMapEntry<T>>
+        get() = allEntriesByMostFrequent.asReversed()
+
+    data class FrequencyMapEntry<T>(val value: T, val count: Long)
+}
