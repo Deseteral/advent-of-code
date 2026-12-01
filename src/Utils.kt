@@ -1,11 +1,8 @@
 import java.math.BigInteger
 import java.security.MessageDigest
 import java.util.PriorityQueue
-import kotlin.collections.mutableListOf
 import kotlin.io.path.Path
 import kotlin.io.path.readText
-import kotlin.math.abs
-import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -117,18 +114,20 @@ data class Vec2i(val x: Int, val y: Int) {
 
         val north: Vec2i
             get() = Vec2i(
-                0, when (yAxis) {
+                0,
+                when (yAxis) {
                     YAxisInversion.NORMAL -> 1
                     YAxisInversion.INVERTED -> -1
-                }
+                },
             )
         val east: Vec2i get() = Vec2i(1, 0)
         val south: Vec2i
             get() = Vec2i(
-                0, when (yAxis) {
+                0,
+                when (yAxis) {
                     YAxisInversion.NORMAL -> -1
                     YAxisInversion.INVERTED -> 1
-                }
+                },
             )
         val west: Vec2i get() = Vec2i(-1, 0)
 

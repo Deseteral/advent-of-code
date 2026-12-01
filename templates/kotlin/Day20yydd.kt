@@ -1,15 +1,15 @@
 import AdventPuzzle.Part.*
 import org.junit.jupiter.api.Test
 
-private fun solve(input: String, part: AdventPuzzle.Part): Int {
+private fun solve(input: String, part: AdventPuzzle.Part): Long {
     return when (part) {
         PART_1 -> 1
         PART_2 -> TODO()
     }
 }
 
-private fun part1(input: String): Int = solve(input, PART_1)
-private fun part2(input: String): Int = solve(input, PART_2)
+private fun part1(input: String): Long = solve(input, PART_1)
+private fun part2(input: String): Long = solve(input, PART_2)
 
 class Day20yydd {
     @Test
