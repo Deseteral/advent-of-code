@@ -485,17 +485,30 @@ data class Rectangle(val position: Vec2i, val width: Int, val height: Int) {
     }
 }
 
-class FrequencyMap<T>(list: List<T>) {
-    private val valueToCountMap: Map<T, Long> = list.groupingBy { it }.eachCount().mapValues { it.value.toLong() }
-    private val allEntriesByMostFrequent: List<FrequencyMapEntry<T>> = valueToCountMap.entries
-        .map { FrequencyMapEntry(it.key, it.value) }
+class FrequencyMap<T>(items: Iterable<T>) {
+    private val itemToCountMap: Map<T, Long> = items.groupingBy { it }.eachCount().mapValues { it.value.toLong() }
+
+    private val allEntriesByMostFrequent: List<FrequencyMapEntry<T>> = itemToCountMap.entries
+        .map { FrequencyMapEntry(value = it.key, count = it.value) }
         .sortedBy { -it.count }
 
+    /**
+     * All entries. Most frequent items first.
+     */
     val mostFrequent: List<FrequencyMapEntry<T>>
         get() = allEntriesByMostFrequent
 
+    /**
+     * All entries. Most frequent items last.
+     */
     val leastFrequent: List<FrequencyMapEntry<T>>
         get() = allEntriesByMostFrequent.asReversed()
+
+    /**
+     * The sum of the counts.
+     */
+    val total: Long
+        get() = allEntriesByMostFrequent.sumOf { it.count }
 
     data class FrequencyMapEntry<T>(val value: T, val count: Long)
 }
