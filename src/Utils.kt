@@ -486,7 +486,7 @@ data class Rectangle(val position: Vec2i, val width: Int, val height: Int) {
 }
 
 class FrequencyMap<T>(items: Iterable<T>) {
-    private val itemToCountMap: Map<T, Long> = items.groupingBy { it }.eachCount().mapValues { it.value.toLong() }
+    val itemToCountMap: Map<T, Long> = items.groupingBy { it }.eachCount().mapValues { it.value.toLong() }
 
     private val allEntriesByMostFrequent: List<FrequencyMapEntry<T>> = itemToCountMap.entries
         .map { FrequencyMapEntry(value = it.key, count = it.value) }
