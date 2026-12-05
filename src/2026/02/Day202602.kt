@@ -13,9 +13,9 @@ private fun solve(input: String, part: AdventPuzzle.Part): Int {
 private fun part1(input: String): Int = solve(input, PART_1)
 private fun part2(input: String): Int = solve(input, PART_2)
 
-val waypoints = listOf('r', 'o', 'y', 'g', 'b', 'v')
+private val waypoints = listOf('r', 'o', 'y', 'g', 'b', 'v')
 
-fun getDistance(from: Char, to: Char): Int {
+private fun getDistance(from: Char, to: Char): Int {
     val fromIdx = waypoints.indexOf(from)
     val toIdx = waypoints.indexOf(to)
 
@@ -27,7 +27,7 @@ fun getDistance(from: Char, to: Char): Int {
     }
 }
 
-fun getDistanceForPath(program: String): Int {
+private fun getDistanceForPath(program: String): Int {
     val path = "r$program"
     var totalDistance = 0
     for (positionIdx in 1..<path.length) {
@@ -36,7 +36,7 @@ fun getDistanceForPath(program: String): Int {
     return totalDistance
 }
 
-fun getNextBest(current: Char, left: Set<Char>): Char {
+private fun getNextBest(current: Char, left: Set<Char>): Char {
     if (left.contains(current)) {
         return current
     } else {
@@ -54,7 +54,7 @@ fun getNextBest(current: Char, left: Set<Char>): Char {
     }
 }
 
-fun rearrange(program: String): String {
+private fun rearrange(program: String): String {
     val fm: MutableMap<Char, Long> = FrequencyMap(program.map { it }).itemToCountMap.toMutableMap()
     var newPath = ""
     var current = 'r'

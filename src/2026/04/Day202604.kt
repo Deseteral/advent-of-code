@@ -1,6 +1,6 @@
 import org.junit.jupiter.api.Test
 
-fun findMinInstructionSize(line: String): Int {
+private fun findMinInstructionSize(line: String): Int {
     for (chunkSize in 1..line.length) {
         val chunks = line.chunked(chunkSize)
 
