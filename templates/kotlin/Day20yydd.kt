@@ -17,9 +17,9 @@ class Day20yydd {
         val task = AdventPuzzle("2026", "01")
 
         answer(value = part1(task.testInput), toEqual = 1)
-//        answer(value = part2(task.testInput), toEqual = 2)
-
         answer(value = part1(task.input), toEqual = 1)
+
+//        answer(value = part2(task.testInput), toEqual = 2)
 //        answer(value = part2(task.input), toEqual = 2)
     }
 }
