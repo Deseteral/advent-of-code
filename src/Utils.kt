@@ -512,3 +512,12 @@ class FrequencyMap<T>(items: Iterable<T>) {
 
     data class FrequencyMapEntry<T>(val value: T, val count: Long)
 }
+
+fun computeTriangularNumber(n: Long): Long =
+    (n * (n + 1)) / 2
+
+fun computeTriangularNumberRoot(x: Long): Long {
+    val a = sqrt(((8 * x) + 1).toDouble())
+    val n = (a - 1) / 2
+    return n.toLong()
+}
