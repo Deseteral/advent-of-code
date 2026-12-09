@@ -8,8 +8,12 @@ private fun solve(input: String, part: AdventPuzzle.Part): Long {
     }
 }
 
-private fun part1(input: String): Long = solve(input, PART_1)
-private fun part2(input: String): Long = solve(input, PART_2)
+private fun part1(input: String): Long {
+    return solve(input, PART_1)
+}
+private fun part2(input: String): Long {
+    return solve(input, PART_2)
+}
 
 class Day20yydd {
     @Test

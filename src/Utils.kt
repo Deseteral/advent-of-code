@@ -220,10 +220,8 @@ class Grid<TileT>(val tiles: MutableList<MutableList<TileT>>) : Iterable<Grid.En
         tiles[y][x] = value
     }
 
-    fun getOrNull(position: Vec2i): TileT? = try {
-        tiles[position.y][position.x]
-    } catch (_: Exception) {
-        null
+    fun getOrNull(position: Vec2i): TileT? {
+        return tiles.getOrNull(position.y)?.getOrNull(position.x)
     }
 
     fun isInBounds(position: Vec2i) =
