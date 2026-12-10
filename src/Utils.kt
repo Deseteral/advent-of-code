@@ -234,6 +234,12 @@ class Grid<TileT>(val tiles: MutableList<MutableList<TileT>>) : Iterable<Grid.En
             .map { Entry(it, get(it)) }
     }
 
+    fun getNeighboursOfTileOrNull(position: Vec2i, withDiagonals: Boolean): List<Entry<TileT?>> {
+        return (if (withDiagonals) Vec2i.directionsWithDiagonals else Vec2i.directions)
+            .map { position + it }
+            .map { Entry(it, getOrNull(it)) }
+    }
+
     fun print(tilePrinter: (entry: Entry<TileT>) -> Char) {
         for (y in 0..<height) {
             for (x in 0..<width) {
